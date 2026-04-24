@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('section-' + sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('text-[#8B1A6B]', 'bg-purple-50', 'border-l-4', 'border-[#8B1A6B]');
+                el.classList.add('text-slate-600');
+            });
+            
+            const sidebarLinks = document.querySelectorAll('.nav-link');
+            sidebarLinks.forEach(link => {
+                const spanText = link.querySelector('span:last-child').textContent.toLowerCase();
+                if (spanText.includes(sectionId === 'dashboard' ? 'dashboard' : sectionId.replace('-', ' '))) {
+                    link.classList.add('text-[#8B1A6B]', 'bg-purple-50', 'border-l-4', 'border-[#8B1A6B]');
+                    link.classList.remove('text-slate-600');
+                }
+            });
+
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.replace('text-[#8B1A6B]', 'text-slate-400');
+                const mobileText = el.querySelector('span:last-child').textContent.toLowerCase();
+                const targetText = sectionId === 'dashboard' ? 'home' : sectionId;
+                if (mobileText.includes(targetText)) {
+                    el.classList.replace('text-slate-400', 'text-[#8B1A6B]');
+                }
+            });
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#3c002c",
+                      "tertiary-container": "#00517d",
+                      "secondary-fixed-dim": "#d7c1c8",
+                      "outline": "#86717b",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "primary-container": "#8b1a6b",
+                      "on-surface-variant": "#54424b",
+                      "on-surface": "#161d1f",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#716066",
+                      "primary-fixed-dim": "#ffaedc",
+                      "on-primary-container": "#ff9fd7",
+                      "inverse-primary": "#ffaedc",
+                      "background": "#f4fafd",
+                      "surface-variant": "#dde4e6",
+                      "secondary-container": "#f4dce4",
+                      "on-tertiary-fixed": "#001d32",
+                      "outline-variant": "#d9c0cb",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e8eff1",
+                      "on-primary-fixed-variant": "#841265",
+                      "on-secondary-fixed": "#25181e",
+                      "on-error": "#ffffff",
+                      "secondary": "#6b5a60",
+                      "on-background": "#161d1f",
+                      "surface-tint": "#a2307e",
+                      "surface-container-high": "#e2e9ec",
+                      "on-secondary-fixed-variant": "#524249",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#cde5ff",
+                      "secondary-fixed": "#f4dce4",
+                      "on-primary": "#ffffff",
+                      "surface": "#f4fafd",
+                      "tertiary-fixed-dim": "#94ccff",
+                      "on-tertiary-container": "#80c4ff",
+                      "inverse-surface": "#2b3234",
+                      "primary-fixed": "#ffd8eb",
+                      "surface-bright": "#f4fafd",
+                      "tertiary": "#00395a",
+                      "surface-container-highest": "#dde4e6",
+                      "on-tertiary-fixed-variant": "#004b74",
+                      "surface-dim": "#d4dbdd",
+                      "inverse-on-surface": "#ebf2f4",
+                      "surface-container-low": "#eef5f7",
+                      "primary": "#6a0050"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "container-margin": "20px",
+                      "xl": "40px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-bold": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "h1": ["Plus Jakarta Sans"],
+                      "body-md": ["Inter"],
+                      "h3": ["Plus Jakarta Sans"],
+                      "h2": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-bold": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f4fafd;
+            font-family: 'Inter', sans-serif;
+        }
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+        .ai-gradient {
+            background: linear-gradient(135deg, #6a0050 0%, #a2307e 100%);
+        }
+        #chat-window { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
+        #chat-window.hidden { transform: translateY(20px) scale(0.95); opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-md border-b border-slate-100 shadow-sm flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Admin Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxqwgT4bNlrx3aJr_dSL23js__Di8YP6-KO-nbQNMAksISp4n94jjfMCYfWM0Sz74dvePSkJBNGBUU2SRws-wFtaMkxPwLhTIjXjkMWEsd9VrS57VQ1tytII38HSREx_KTEMVZPmGhLueSZi7YDSei6I3mGpTNBKMCPOwJds-7MuuHiYB_rZtTNr0QYekMphjf0k6M0ggyU8ubW5hDcSQQZBtx83pbM0guIOEu4bH6JRA8bdSS7XjY8xBYzc73HaYKXfGjiflpqU4"/>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-extrabold text-xl text-[#8B1A6B] tracking-tight">EduAdmin Central</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors text-slate-500">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors text-slate-500 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<aside class="fixed left-0 top-0 z-50 h-screen w-72 hidden lg:flex flex-col bg-white border-r border-slate-100">
+<div class="text-[#8B1A6B] font-black text-2xl px-6 py-8">EduAdmin</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-[#8B1A6B] bg-purple-50 border-l-4 border-[#8B1A6B] font-medium text-sm transition-all rounded-r-xl" href="#" onclick="showSection('dashboard')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium text-sm transition-all rounded-xl" href="#" onclick="showSection('users')">
+<span class="material-symbols-outlined">group</span>
+<span>User Management</span>
+</a>
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium text-sm transition-all rounded-xl" href="#" onclick="showSection('faculties')">
+<span class="material-symbols-outlined">account_balance</span>
+<span>Faculties &amp; Departments</span>
+</a>
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium text-sm transition-all rounded-xl" href="#" onclick="showSection('courses')">
+<span class="material-symbols-outlined">school</span>
+<span>Course Catalog</span>
+</a>
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium text-sm transition-all rounded-xl" href="#" onclick="showSection('enrollment')">
+<span class="material-symbols-outlined">person_add</span>
+<span>Enrollment &amp; Admissions</span>
+</a>
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium text-sm transition-all rounded-xl" href="#" onclick="showSection('assignments')">
+<span class="material-symbols-outlined">assignment</span>
+<span>Assignments &amp; Quizzes</span>
+</a>
+<a class="nav-link flex items-center gap-4 px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium text-sm transition-all rounded-xl" href="#" onclick="showSection('results')">
+<span class="material-symbols-outlined">analytics</span>
+<span>Results &amp; Reports</span>
+</a>
+</nav>
+<div class="p-6 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">System Admin</p>
+<p class="text-xs text-slate-500">University Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="pt-24 pb-32 px-6 lg:ml-72 lg:pb-12 min-h-screen">
+<!-- Section: Dashboard -->
+<div class="section-content active" id="section-dashboard">
+<section class="mb-10">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface mb-2">Overview</h2>
+<p class="text-body-lg text-slate-600">A comprehensive view of performance indicators and ongoing operations.</p>
+</div>
+<div class="flex items-center gap-2 bg-purple-100 text-[#8B1A6B] px-4 py-2 rounded-full text-sm font-bold animate-pulse">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        AI Insights Active
+                    </div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-green-600 text-sm font-bold">+12%</span>
+</div>
+<p class="text-slate-500 text-sm mb-1">Total Students</p>
+<p class="text-2xl font-bold text-on-surface">12,450</p>
+</div>
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="text-slate-400 text-sm">Stable</span>
+</div>
+<p class="text-slate-500 text-sm mb-1">Active Courses</p>
+<p class="text-2xl font-bold text-on-surface">342</p>
+</div>
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+<span class="text-green-600 text-sm font-bold">+5%</span>
+</div>
+<p class="text-slate-500 text-sm mb-1">Enrollment Requests</p>
+<p class="text-2xl font-bold text-on-surface">1,280</p>
+</div>
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center text-pink-600">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="text-red-600 text-sm font-bold">-2%</span>
+</div>
+<p class="text-slate-500 text-sm mb-1">Success Rate</p>
+<p class="text-2xl font-bold text-on-surface">84.5%</p>
+</div>
+</div>
+<!-- AI Predictions Section -->
+<section class="mb-10">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl ai-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h3 class="text-2xl font-h2 font-bold text-on-surface">AI Predictions &amp; Insights</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-purple-50 rounded-full opacity-50 group-hover:scale-150 transition-transform"></div>
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Average Attendance</p>
+<div class="flex items-baseline gap-2 mb-2">
+<p class="text-3xl font-black text-on-surface">92.4%</p>
+<span class="text-green-600 text-xs font-bold">↑ 1.2%</span>
+</div>
+<p class="text-xs text-slate-400">Predicted to reach 94% by end of term</p>
+</div>
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-blue-50 rounded-full opacity-50 group-hover:scale-150 transition-transform"></div>
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Submission Rate</p>
+<div class="flex items-baseline gap-2 mb-2">
+<p class="text-3xl font-black text-on-surface">88.1%</p>
+<span class="text-orange-600 text-xs font-bold">↓ 0.5%</span>
+</div>
+<p class="text-xs text-slate-400">Slight dip in Engineering assignments</p>
+</div>
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-green-50 rounded-full opacity-50 group-hover:scale-150 transition-transform"></div>
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Average Quiz Score</p>
+<div class="flex items-baseline gap-2 mb-2">
+<p class="text-3xl font-black text-on-surface">76/100</p>
+<span class="text-green-600 text-xs font-bold">↑ 4.0</span>
+</div>
+<p class="text-xs text-slate-400">Improvement in CS201 Fundamentals</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+<div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500">warning</span>
+                                Students at Risk
+                            </h4>
+<span class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-[10px] font-bold">24 High Priority</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Omar Farouk</p>
+<p class="text-[10px] text-slate-500">Risk Factor: 82% (Attendance)</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary-container hover:underline">Intervene</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Layla Zakaria</p>
+<p class="text-[10px] text-slate-500">Risk Factor: 75% (Recent Grades)</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary-container hover:underline">Intervene</button>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+<h4 class="font-bold text-lg mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">insights</span>
+                            Performance Analytics
+                        </h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-slate-600">Course Difficulty Index</span>
+<span class="text-xs font-bold text-on-surface">High (Data Structures)</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-orange-500 w-[78%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-slate-600">Overall Trend Analysis</span>
+<span class="text-xs font-bold text-green-600">Upward Growth</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[65%]"></div>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-50">
+<div class="flex items-center gap-2 text-xs text-slate-500 italic">
+<span class="material-symbols-outlined text-sm">lightbulb</span>
+                                    AI Suggestion: Consider additional tutorial sessions for CS201.
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-on-primary-fixed rounded-3xl p-8 text-white relative overflow-hidden">
+<div class="absolute right-0 top-0 h-full w-1/3 ai-gradient opacity-20 pointer-events-none" style="mask-image: linear-gradient(to left, white, transparent)"></div>
+<div class="relative z-10">
+<h4 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">psychology</span>
+                            Expected Outcomes (AI Forecast)
+                        </h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<p class="text-white/60 text-xs font-bold uppercase mb-1">Graduation Forecast</p>
+<p class="text-3xl font-black">94%</p>
+<p class="text-[10px] text-white/40 mt-1">Projected for Class of 2024</p>
+</div>
+<div>
+<p class="text-white/60 text-xs font-bold uppercase mb-1">Exam Success Probability</p>
+<p class="text-3xl font-black">86.2%</p>
+<p class="text-[10px] text-white/40 mt-1">Based on current mock results</p>
+</div>
+<div>
+<p class="text-white/60 text-xs font-bold uppercase mb-1">Faculty Resource Needs</p>
+<p class="text-3xl font-black">+15%</p>
+<p class="text-[10px] text-white/40 mt-1">Anticipated for next semester</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm mb-8">
+<h3 class="text-xl font-bold mb-6">Recent System Activities</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl">
+<div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div>
+<p class="text-sm font-bold">45 New Students Registered</p>
+<p class="text-xs text-slate-500">10 mins ago • Computer Science Dept</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl">
+<div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+</div>
+<div>
+<p class="text-sm font-bold">Midterm Results Recorded</p>
+<p class="text-xs text-slate-500">1 hour ago • Engineering Dept</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Users Management -->
+<div class="section-content" id="section-users">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-2xl font-bold text-on-surface">User Management</h2>
+<p class="text-sm text-slate-500">Manage student and faculty accounts</p>
+</div>
+<button class="bg-primary-container text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-purple-900/20" onclick="toggleModal('modal-add-user')">
+<span class="material-symbols-outlined">add</span> Add User
+                </button>
+</div>
+<div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
+<div class="flex gap-4 mb-6">
+<button class="px-4 py-2 bg-primary-container text-white rounded-xl text-sm font-bold">All</button>
+<button class="px-4 py-2 bg-slate-50 text-slate-600 rounded-xl text-sm font-medium hover:bg-slate-100">Students</button>
+<button class="px-4 py-2 bg-slate-50 text-slate-600 rounded-xl text-sm font-medium hover:bg-slate-100">Faculty</button>
+<div class="flex-1"></div>
+<input class="bg-slate-50 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary-container w-64" placeholder="Search users..." type="text"/>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-separate border-spacing-y-2">
+<thead>
+<tr class="text-slate-400 text-xs font-bold uppercase tracking-wider">
+<th class="pb-3 pl-4">Name</th>
+<th class="pb-3">Role</th>
+<th class="pb-3">Department</th>
+<th class="pb-3">Status</th>
+<th class="pb-3 pr-4">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-slate-50/50 rounded-2xl group hover:bg-white transition-colors">
+<td class="py-4 pl-4 rounded-l-2xl font-bold">Ahmed Mohammed Ali</td>
+<td class="text-sm">Student</td>
+<td class="text-sm text-slate-500">Information Systems</td>
+<td><span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">Active</span></td>
+<td class="rounded-r-2xl pr-4">
+<div class="flex gap-1">
+<button class="p-2 text-primary-container hover:bg-purple-50 rounded-lg"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="p-2 text-error hover:bg-red-50 rounded-lg"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Section: Faculties -->
+<div class="section-content" id="section-faculties">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-2xl font-bold text-on-surface">Faculties &amp; Departments</h2>
+<p class="text-sm text-slate-500">Manage university academic structure</p>
+</div>
+<button class="bg-primary-container text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2" onclick="toggleModal('modal-add-faculty')">
+<span class="material-symbols-outlined">add</span> Add Faculty
+                </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative group">
+<div class="absolute top-4 right-4 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary-container bg-purple-50 rounded-lg"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 text-error bg-red-50 rounded-lg"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+<div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-primary-container mb-4">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<h3 class="text-lg font-bold mb-1">Faculty of Engineering</h3>
+<p class="text-xs text-slate-500 mb-4">Dean: Dr. Khaled Ibrahim</p>
+<div class="flex justify-between text-sm pt-4 border-t border-slate-50">
+<span class="text-slate-500">Departments: 6</span>
+<span class="font-bold text-primary-container">2,450 Students</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Courses -->
+<div class="section-content" id="section-courses">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-2xl font-bold">Course Catalog</h2>
+<button class="bg-primary-container text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2" onclick="toggleModal('modal-add-course')">
+<span class="material-symbols-outlined">add</span> Add Course
+                </button>
+</div>
+<div class="bg-white rounded-3xl overflow-hidden border border-slate-100">
+<table class="w-full text-left">
+<thead class="bg-slate-50 border-b border-slate-100">
+<tr class="text-slate-500 text-xs font-bold">
+<th class="p-4">Course Code</th>
+<th class="p-4">Course Name</th>
+<th class="p-4">Lead Professor</th>
+<th class="p-4 text-center">Students</th>
+<th class="p-4">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-slate-50/50">
+<td class="p-4 font-mono font-bold text-primary-container">CS201</td>
+<td class="p-4 font-bold">Data Structures</td>
+<td class="p-4">Dr. Laila Hassan</td>
+<td class="p-4 text-center">185</td>
+<td class="p-4">
+<div class="flex gap-2">
+<button class="text-slate-400 hover:text-primary-container"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-slate-400 hover:text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section: Enrollment -->
+<div class="section-content" id="section-enrollment">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1">
+<div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm sticky top-24">
+<h3 class="text-xl font-bold mb-6">Enroll Student in Course</h3>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Search Student</label>
+<input class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container" placeholder="Student ID or Name..." type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Select Course</label>
+<select class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container">
+<option>Data Structures (CS201)</option>
+<option>Algorithms (CS302)</option>
+</select>
+</div>
+<button class="w-full bg-primary-container text-white py-4 rounded-2xl font-bold shadow-lg shadow-purple-900/20 mt-4">Complete Enrollment</button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2">
+<div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+<h3 class="text-xl font-bold mb-6">Enrolled Students by Course</h3>
+<div class="flex gap-4 mb-6">
+<select class="bg-slate-50 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary-container">
+<option>Filter by Course...</option>
+</select>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-4 bg-slate-50 rounded-2xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="text-sm font-bold">Sarah Ahmed Kamal</p>
+<p class="text-[10px] text-slate-500">Enrolled: 2023/09/12</p>
+</div>
+</div>
+<button class="text-error"><span class="material-symbols-outlined">person_remove</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Assignments & Quizzes -->
+<div class="section-content" id="section-assignments">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-2xl font-bold">Assignments &amp; Quizzes</h2>
+<div class="flex gap-3">
+<button class="bg-white border border-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold" onclick="toggleModal('modal-add-quiz')">Create Quiz</button>
+<button class="bg-primary-container text-white px-6 py-3 rounded-2xl font-bold" onclick="toggleModal('modal-add-assignment')">Add Assignment</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Assignments List -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-orange-500">assignment</span> Active Assignments
+                    </h3>
+<div class="space-y-4">
+<div class="p-4 border border-slate-50 rounded-2xl">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold">Java Programming - Assignment 3</h4>
+<span class="px-2 py-1 bg-orange-100 text-orange-700 rounded-lg text-[10px] font-bold">In Progress</span>
+</div>
+<p class="text-xs text-slate-500 mb-4">Deadline: Oct 25, 2023</p>
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold text-primary-container">45 New Submissions</span>
+<button class="text-sm font-bold text-slate-400 hover:text-on-surface">View All</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quizzes List -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+<h3 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500">quiz</span> Scheduled Quizzes
+                    </h3>
+<div class="space-y-4">
+<div class="p-4 border border-slate-50 rounded-2xl">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold">Periodic Quiz - Operating Systems</h4>
+<span class="px-2 py-1 bg-green-100 text-green-700 rounded-lg text-[10px] font-bold">Completed</span>
+</div>
+<p class="text-xs text-slate-500 mb-4">Date: Oct 18, 2023</p>
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold text-primary-container">Average Grade: 82%</span>
+<button class="text-sm font-bold text-slate-400 hover:text-on-surface">View Results</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Results -->
+<div class="section-content" id="section-results">
+<div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+<div class="p-8 bg-on-primary-fixed text-white flex justify-between items-center">
+<div>
+<h2 class="text-2xl font-bold">Results Management</h2>
+<p class="text-white/60 text-sm">Review student results and issue final reports</p>
+</div>
+<button class="bg-white text-primary-container px-6 py-3 rounded-2xl font-bold text-sm">Export Excel Report</button>
+</div>
+<div class="p-8">
+<div class="flex gap-4 mb-8">
+<div class="flex-1">
+<label class="block text-xs font-bold text-slate-500 mb-2">Semester</label>
+<select class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm">
+<option>Fall 2023</option>
+<option>Summer 2023</option>
+</select>
+</div>
+<div class="flex-1">
+<label class="block text-xs font-bold text-slate-500 mb-2">Academic Level</label>
+<select class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm">
+<option>Level 2</option>
+</select>
+</div>
+</div>
+<table class="w-full text-left border-separate border-spacing-y-2">
+<thead>
+<tr class="text-slate-400 text-xs font-bold">
+<th class="pb-3 pl-4">Student Name</th>
+<th class="pb-3">Student ID</th>
+<th class="pb-3">GPA</th>
+<th class="pb-3">Credits Passed</th>
+<th class="pb-3 text-right pr-4">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-slate-50/50 hover:bg-slate-50 transition-colors">
+<td class="py-4 pl-4 rounded-l-2xl font-bold">Youssef Hassan Mahmoud</td>
+<td>20210543</td>
+<td class="font-bold text-green-600">3.85 / 4.0</td>
+<td>18 Hours</td>
+<td class="rounded-r-2xl pr-4 text-right">
+<button class="text-primary-container font-bold text-sm">Transcript</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Chatbot UI -->
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white/90 backdrop-blur-lg lg:hidden rounded-t-2xl border-t border-slate-100 shadow-[0_-4px_20px_rgba(139,26,107,0.08)]">
+<a class="nav-item flex flex-col items-center text-[#8B1A6B]" href="#" onclick="showSection('dashboard')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-semibold mt-1">Home</span>
+</a>
+<a class="nav-item flex flex-col items-center text-slate-400" href="#" onclick="showSection('users')">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-semibold mt-1">Users</span>
+</a>
+<a class="nav-item flex flex-col items-center text-slate-400" href="#" onclick="showSection('courses')">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px] font-semibold mt-1">Courses</span>
+</a>
+<a class="nav-item flex flex-col items-center text-slate-400" href="#" onclick="showSection('results')">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-semibold mt-1">Results</span>
+</a>
+</nav>
+<!-- Modals -->
+<!-- Add User Modal -->
+<div class="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-6 hidden" id="modal-add-user">
+<div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
+<div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
+<h3 class="text-xl font-bold">Add New User</h3>
+<button class="text-slate-400 hover:text-on-surface" onclick="toggleModal('modal-add-user')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Full Name</label>
+<input class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm" placeholder="Name..." type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Role</label>
+<select class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm">
+<option>Student</option>
+<option>Faculty</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Email Address</label>
+<input class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm" placeholder="email@example.com" type="email"/>
+</div>
+</div>
+<div class="px-8 py-6 bg-slate-50 flex gap-4">
+<button class="flex-1 bg-primary-container text-white py-4 rounded-2xl font-bold shadow-lg shadow-purple-900/20">Save User</button>
+<button class="flex-1 bg-white border border-slate-200 text-slate-600 py-4 rounded-2xl font-bold" onclick="toggleModal('modal-add-user')">Cancel</button>
+</div>
+</div>
+</div>
+<!-- Add Faculty Modal -->
+<div class="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-6 hidden" id="modal-add-faculty">
+<div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
+<div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
+<h3 class="text-xl font-bold">Add Faculty / Department</h3>
+<button class="text-slate-400 hover:text-on-surface" onclick="toggleModal('modal-add-faculty')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Faculty Name</label>
+<input class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm" placeholder="Enter name..." type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2">Dean Name</label>
+<input class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm" placeholder="Dr. ..." type="text"/>
+</div>
+</div>
+<div class="px-8 py-6 bg-slate-50 flex gap-4">
+<button class="flex-1 bg-primary-container text-white py-4 rounded-2xl font-bold">Add</button>
+<button class="flex-1 bg-white border border-slate-200 text-slate-600 py-4 rounded-2xl font-bold" onclick="toggleModal('modal-add-faculty')">Cancel</button>
+</div>
+</div>
+</div>
+<script>function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('section-' + sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('text-[#8B1A6B]', 'bg-purple-50', 'border-l-4', 'border-[#8B1A6B]');
+                el.classList.add('text-slate-600');
+            });
+            
+            const sidebarLinks = document.querySelectorAll('.nav-link');
+            sidebarLinks.forEach(link => {
+                const spanText = link.querySelector('span:last-child').textContent.toLowerCase();
+                if (spanText.includes(sectionId === 'dashboard' ? 'dashboard' : sectionId.replace('-', ' '))) {
+                    link.classList.add('text-[#8B1A6B]', 'bg-purple-50', 'border-l-4', 'border-[#8B1A6B]');
+                    link.classList.remove('text-slate-600');
+                }
+            });
+
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.replace('text-[#8B1A6B]', 'text-slate-400');
+                const mobileText = el.querySelector('span:last-child').textContent.toLowerCase();
+                const targetText = sectionId === 'dashboard' ? 'home' : sectionId;
+                if (mobileText.includes(targetText)) {
+                    el.classList.replace('text-slate-400', 'text-[#8B1A6B]');
+                }
+            });
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }</script>
+</body></html>
